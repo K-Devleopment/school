@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Face Recognition Attendance{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">
+                <i class="fas fa-user-check me-3"></i>
+                School Face Recognition Attendance System
+            </h1>
+            <p class="lead text-muted">
+                Automated attendance tracking using advanced facial recognition technology
+            </p>
+        </div>
+
+        {% if not current_user.is_authenticated %}
+        <div class="row text-center mb-5">
+            <div class="col-md-6">
+                <div class="card border-primary">
+                    <div class="card-body p-4">
+                        <i class="fas fa-sign-in-alt fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Login</h5>
+                        <p class="card-text">Access your account to manage attendance and student records.</p>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">Login Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-secondary">
+                    <div class="card-body p-4">
+                        <i class="fas fa-user-plus fa-3x text-secondary mb-3"></i>
+                        <h5 class="card-title">Register</h5>
+                        <p class="card-text">Create a new account to start using the attendance system.</p>
+                        <a href="{{ url_for('register') }}" class="btn btn-secondary">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center mb-5">
+            <h2 class="text-success">Welcome back, {{ current_user.username }}!</h2>
+            <p class="lead">Ready to manage your attendance system?</p>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-camera fa-2x"></i>
+                    </div>
+                    <h5>Face Recognition</h5>
+                    <p class="text-muted">Advanced AI-powered facial recognition for accurate student identification.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                    <h5>Real-time Tracking</h5>
+                    <p class="text-muted">Instant attendance marking with timestamp and date recording.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-chart-bar fa-2x"></i>
+                    </div>
+                    <h5>Detailed Reports</h5>
+                    <p class="text-muted">Comprehensive attendance reports and analytics for better insights.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-light">
+            <div class="card-body">
+                <h4 class="card-title text-center mb-4">How It Works</h4>
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="mb-3">
+                            <span class="badge bg-primary rounded-pill" style="width: 40px; height: 40px; line-height: 28px; font-size: 18px;">1</span>
+                        </div>
+                        <h6>Register Students</h6>
+                        <p class="small text-muted">Add student information and capture their face images</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="mb-3">
+                            <span class="badge bg-primary rounded-pill" style="width: 40px; height: 40px; line-height: 28px; font-size: 18px;">2</span>
+                        </div>
+                        <h6>Train System</h6>
+                        <p class="small text-muted">System learns to recognize each student's unique features</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="mb-3">
+                            <span class="badge bg-primary rounded-pill" style="width: 40px; height: 40px; line-height: 28px; font-size: 18px;">3</span>
+                        </div>
+                        <h6>Mark Attendance</h6>
+                        <p class="small text-muted">Students look at camera for automatic attendance marking</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="mb-3">
+                            <span class="badge bg-primary rounded-pill" style="width: 40px; height: 40px; line-height: 28px; font-size: 18px;">4</span>
+                        </div>
+                        <h6>View Reports</h6>
+                        <p class="small text-muted">Access detailed attendance records and analytics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
